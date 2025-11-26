@@ -28,4 +28,6 @@ public class PlaneConfig : ScriptableObject
     public float X => x;
     public float Y => y;
 
+
+
 }

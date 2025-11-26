@@ -1,3 +1,4 @@
+using System.Runtime.CompilerServices;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -33,74 +34,65 @@ public class PlaneController : MonoBehaviour
 
     private void FixedUpdate()
     {
-
-        if (applyThrottle =! true)
-        {
-            Vector3 forwardMovement = transform.forward * config.Speed;
-            rb.AddForce(forwardMovement, ForceMode.Force);
-        }
-    
-
+        transform.position += -transform.forward * 25 * Time.fixedDeltaTime;
 
         if (Keyboard.current.wKey.isPressed)
         {
-            Vector3 forwardMovement = -transform.forward * config.Speed;
-            rb.AddForce(forwardMovement, ForceMode.Force);
+            transform.position += -transform.forward * config.Speed * Time.fixedDeltaTime;
             applyThrottle = true;
         }
 
         if (Keyboard.current.sKey.isPressed)
         {
-            Vector3 backwardMovement = transform.forward * config.Speed;
-            rb.AddForce(backwardMovement, ForceMode.Force);
+            transform.position += transform.forward * config.Speed * Time.fixedDeltaTime;
             applyThrottle = false;
-        }
-
-        if (Keyboard.current.upArrowKey.isPressed)
-        {
-            Quaternion pitchUp = Quaternion.Euler(-config.PitchSpeed * Time.fixedDeltaTime, 0f, 0f);
-            rb.MoveRotation(rb.rotation * pitchUp);
-        }
-
-        if (Keyboard.current.downArrowKey.isPressed)
-        {
-            Quaternion pitchDown = Quaternion.Euler(config.PitchSpeed * Time.fixedDeltaTime, 0f, 0f);
-            rb.MoveRotation(rb.rotation * pitchDown);
-        }
-
-        if (Keyboard.current.leftArrowKey.isPressed)
-        {
-            Quaternion yawLeft = Quaternion.Euler(0f, -config.TurnSpeed * Time.fixedDeltaTime, 0f);
-            rb.MoveRotation(rb.rotation * yawLeft);
-        }
-
-        if (Keyboard.current.rightArrowKey.isPressed)
-        {
-            Quaternion yawRight = Quaternion.Euler(0f, config.TurnSpeed * Time.fixedDeltaTime, 0f);
-            rb.MoveRotation(rb.rotation * yawRight);
-        }
-
-        if (Keyboard.current.aKey.isPressed)
-        {
-            
-            Quaternion rollLeft = Quaternion.Euler(0f, 0f, -config.RollSpeed * Time.fixedDeltaTime);
-            rb.MoveRotation(rb.rotation * rollLeft);
-        }
-
-        if (Keyboard.current.dKey.isPressed)
-        {
-            
-            Quaternion rollRight = Quaternion.Euler(0f, 0f, config.RollSpeed * Time.fixedDeltaTime);
-            rb.MoveRotation(rb.rotation * rollRight);
         }
 
         
 
+        if (Keyboard.current.upArrowKey.isPressed)
+        {
+            transform.Rotate(-config.PitchSpeed * Time.fixedDeltaTime, 0f, 0f, Space.Self);
+        }
 
+        if (Keyboard.current.downArrowKey.isPressed)
+        {
+            transform.Rotate(config.PitchSpeed * Time.fixedDeltaTime, 0f, 0f, Space.Self);
+        }
 
-        //if (Keyboard.current.wKey.isPressed) Debug.Log("W pressed - Forward");
-        //if (Keyboard.current.sKey.isPressed) Debug.Log("S pressed - Backward");
-        //if (Keyboard.current.aKey.isPressed) Debug.Log("A pressed - Left");
-        //if (Keyboard.current.dKey.isPressed) Debug.Log("D pressed - Right");
+        if (Keyboard.current.leftArrowKey.isPressed)
+        {
+            transform.Rotate(0f, -config.TurnSpeed * Time.fixedDeltaTime, 0f, Space.Self);
+        }
+
+        if (Keyboard.current.rightArrowKey.isPressed)
+        {
+            transform.Rotate(0f, config.TurnSpeed * Time.fixedDeltaTime, 0f, Space.Self);
+        }
+
+        if (Keyboard.current.aKey.isPressed)
+        {
+            transform.Rotate(0f, 0f, -config.RollSpeed * Time.fixedDeltaTime, Space.Self);
+        }
+
+        if (Keyboard.current.dKey.isPressed)
+        {
+            transform.Rotate(0f, 0f, config.RollSpeed * Time.fixedDeltaTime, Space.Self);
+        }
     }
+
+
+
+
+
+
+
+
+
+
+    //if (Keyboard.current.wKey.isPressed) Debug.Log("W pressed - Forward");
+    //if (Keyboard.current.sKey.isPressed) Debug.Log("S pressed - Backward");
+    //if (Keyboard.current.aKey.isPressed) Debug.Log("A pressed - Left");
+    //if (Keyboard.current.dKey.isPressed) Debug.Log("D pressed - Right");
+
 }

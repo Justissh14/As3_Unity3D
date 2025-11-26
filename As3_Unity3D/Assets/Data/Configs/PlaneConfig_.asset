@@ -12,14 +12,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4d8e4296531675a4896b55d67210e439, type: 3}
   m_Name: PlaneConfig_
   m_EditorClassIdentifier: Assembly-CSharp::PlaneConfig
-  throttle: 200
+  throttle: 100
   minThrottle: 10
-  speed: 25
-  turnSpeed: 50
+  speed: 200
+  turnSpeed: 25
   pitch: 0
   pitchSpeed: 100
   roll: 0
-  rollSpeed: 50
+  rollSpeed: 25
   yaw: 0
   x: 0
   y: 0
