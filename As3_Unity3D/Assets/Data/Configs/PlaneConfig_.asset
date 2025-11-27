@@ -14,12 +14,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlaneConfig
   throttle: 100
   minThrottle: 10
-  speed: 200
+  speed: 150
   turnSpeed: 25
   pitch: 0
-  pitchSpeed: 100
+  pitchSpeed: 50
   roll: 0
-  rollSpeed: 25
+  rollSpeed: 75
   yaw: 0
   x: 0
   y: 0

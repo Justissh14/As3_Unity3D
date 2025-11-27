@@ -5,6 +5,15 @@ using UnityEngine.InputSystem;
 [RequireComponent(typeof(Rigidbody))]
 public class PlaneController : MonoBehaviour
 {
+    [SerializeField] private Transform controlSurface_ML;
+    [SerializeField] private Transform controlSurface_MR;
+    [SerializeField] private Transform controlSurface_RL;
+    [SerializeField] private Transform controlSurface_RR;
+    [SerializeField] private Transform controlSurface_Rutter;
+
+
+
+
     private bool applyThrottle = false;
 
 
@@ -34,7 +43,7 @@ public class PlaneController : MonoBehaviour
 
     private void FixedUpdate()
     {
-        transform.position += -transform.forward * 25 * Time.fixedDeltaTime;
+        transform.position += -transform.forward * 50 * Time.fixedDeltaTime;
 
         if (Keyboard.current.wKey.isPressed)
         {
@@ -44,7 +53,7 @@ public class PlaneController : MonoBehaviour
 
         if (Keyboard.current.sKey.isPressed)
         {
-            transform.position += transform.forward * config.Speed * Time.fixedDeltaTime;
+            //transform.position += transform.forward * config.Speed * Time.fixedDeltaTime;
             applyThrottle = false;
         }
 
@@ -53,35 +62,69 @@ public class PlaneController : MonoBehaviour
         if (Keyboard.current.upArrowKey.isPressed)
         {
             transform.Rotate(-config.PitchSpeed * Time.fixedDeltaTime, 0f, 0f, Space.Self);
+            controlSurface_ML.localRotation = Quaternion.Euler(0f, 90f, 30f);
+            controlSurface_MR.localRotation = Quaternion.Euler(0f, 90f, 30f);
+            controlSurface_RL.localRotation = Quaternion.Euler(0f, 90f, 30f);
+            controlSurface_RR.localRotation = Quaternion.Euler(0f, 90f, 30f);
         }
+        
 
         if (Keyboard.current.downArrowKey.isPressed)
         {
             transform.Rotate(config.PitchSpeed * Time.fixedDeltaTime, 0f, 0f, Space.Self);
+            controlSurface_ML.localRotation = Quaternion.Euler(0f, 90f, -30f);
+            controlSurface_MR.localRotation = Quaternion.Euler(0f, 90f, -30f);
+            controlSurface_RL.localRotation = Quaternion.Euler(0f, 90f, -30f);
+            controlSurface_RR.localRotation = Quaternion.Euler(0f, 90f, -30f);
         }
 
         if (Keyboard.current.leftArrowKey.isPressed)
         {
             transform.Rotate(0f, -config.TurnSpeed * Time.fixedDeltaTime, 0f, Space.Self);
+            controlSurface_Rutter.localRotation = Quaternion.Euler(90f, 90f, -66f);
+
         }
 
         if (Keyboard.current.rightArrowKey.isPressed)
         {
             transform.Rotate(0f, config.TurnSpeed * Time.fixedDeltaTime, 0f, Space.Self);
+            controlSurface_Rutter.localRotation = Quaternion.Euler(90f, 90f, -120f);
         }
 
         if (Keyboard.current.aKey.isPressed)
         {
             transform.Rotate(0f, 0f, -config.RollSpeed * Time.fixedDeltaTime, Space.Self);
+            controlSurface_ML.localRotation = Quaternion.Euler(0f, 90f, 30f);
+            controlSurface_MR.localRotation = Quaternion.Euler(0f, 90f, -30f);
+            controlSurface_RL.localRotation = Quaternion.Euler(0f, 90f, 30f);
+            controlSurface_RR.localRotation = Quaternion.Euler(0f, 90f, -30f);
         }
 
         if (Keyboard.current.dKey.isPressed)
         {
             transform.Rotate(0f, 0f, config.RollSpeed * Time.fixedDeltaTime, Space.Self);
+            controlSurface_ML.localRotation = Quaternion.Euler(0f, 90f, -30f);
+            controlSurface_MR.localRotation = Quaternion.Euler(0f, 90f, 30f);
+            controlSurface_RL.localRotation = Quaternion.Euler(0f, 90f, -30f);
+            controlSurface_RR.localRotation = Quaternion.Euler(0f, 90f, 30f);
         }
+        if (!Keyboard.current.anyKey.isPressed)
+        {
+            controlSurface_ML.localRotation = Quaternion.Euler(0f, 90f, 0f);
+            controlSurface_MR.localRotation = Quaternion.Euler(0f, 90f, 0f);
+            controlSurface_RL.localRotation = Quaternion.Euler(0f, 90f, 0f);
+            controlSurface_RR.localRotation = Quaternion.Euler(0f, 90f, 0f);
+            controlSurface_Rutter.localRotation = Quaternion.Euler(90f, 90f, 0f);
+        }
+            
+        
     }
 
-
+    private void OnCollisionEnter(Collision collision)
+    {
+        Destroy(gameObject);
+        Debug.Log("Plane Crashed!");
+    }
 
 
 
