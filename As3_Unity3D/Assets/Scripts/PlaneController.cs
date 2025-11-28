@@ -11,6 +11,10 @@ public class PlaneController : MonoBehaviour
     [SerializeField] private Transform controlSurface_RR;
     [SerializeField] private Transform controlSurface_Rutter;
 
+    [SerializeField] private ExplosionVFX explosion;
+    [SerializeField] private GameObject visibleParts;
+    [SerializeField] private PlayerInput playerController;
+
 
 
 
@@ -43,7 +47,11 @@ public class PlaneController : MonoBehaviour
 
     private void FixedUpdate()
     {
-        transform.position += -transform.forward * 50 * Time.fixedDeltaTime;
+        if (playerController.enabled) 
+        {
+            transform.position += -transform.forward * 50 * Time.fixedDeltaTime;
+        }
+        
 
         if (Keyboard.current.wKey.isPressed)
         {
@@ -122,7 +130,9 @@ public class PlaneController : MonoBehaviour
 
     private void OnCollisionEnter(Collision collision)
     {
-        Destroy(gameObject);
+        visibleParts.SetActive(false);
+        playerController.enabled = false;
+        explosion.TriggerExplosion();
         Debug.Log("Plane Crashed!");
     }
 
