@@ -22,6 +22,7 @@ public class Bullet : MonoBehaviour
         Destroy(gameObject);
         if (other.CompareTag("Ai"))
         {
+            Destroy(other.gameObject);
             //AiTakeDamage(damage);
         }
     }
