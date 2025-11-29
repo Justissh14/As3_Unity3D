@@ -14,6 +14,7 @@ public class PlaneController : MonoBehaviour
     [SerializeField] private ExplosionVFX explosion;
     [SerializeField] private GameObject visibleParts;
     [SerializeField] private PlayerInput playerController;
+    [SerializeField] private float throttleSpeed = 50;
 
 
 
@@ -50,23 +51,34 @@ public class PlaneController : MonoBehaviour
     {
         if (playerController.enabled) 
         {
-            transform.position += -transform.forward * 50 * Time.fixedDeltaTime;
+            throttleSpeed = 70f;
+            transform.position += -transform.forward * throttleSpeed * Time.fixedDeltaTime;
         }
         
 
         if (Keyboard.current.wKey.isPressed)
         {
-            transform.position += -transform.forward * config.Speed * Time.fixedDeltaTime;
+            throttleSpeed = 70f;
+            transform.position += -transform.forward * throttleSpeed * Time.fixedDeltaTime;
             applyThrottle = true;
+        }
+        else if(Keyboard.current.wKey.wasReleasedThisFrame)
+        {
+            throttleSpeed = 50f;
+            
         }
 
         if (Keyboard.current.sKey.isPressed)
         {
-            //transform.position += transform.forward * config.Speed * Time.fixedDeltaTime;
+            throttleSpeed = 35f;
+            transform.position += transform.forward * throttleSpeed * Time.fixedDeltaTime;
             applyThrottle = false;
         }
-
-        
+        else if (Keyboard.current.sKey.wasReleasedThisFrame)
+        {
+            throttleSpeed = 50f;
+            
+        }
 
         if (Keyboard.current.upArrowKey.isPressed)
         {
@@ -76,7 +88,6 @@ public class PlaneController : MonoBehaviour
             controlSurface_RL.localRotation = Quaternion.Euler(0f, 90f, 30f);
             controlSurface_RR.localRotation = Quaternion.Euler(0f, 90f, 30f);
         }
-        
 
         if (Keyboard.current.downArrowKey.isPressed)
         {
