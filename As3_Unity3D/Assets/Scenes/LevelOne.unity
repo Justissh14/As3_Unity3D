@@ -8587,6 +8587,7 @@ MonoBehaviour:
   explosion: {fileID: 1558960530}
   visibleParts: {fileID: 135617191}
   playerController: {fileID: 1558960528}
+  throttleSpeed: 50
   config: {fileID: 11400000, guid: 53b9af63d3560014ea063ca08e5beac7, type: 2}
 --- !u!114 &1558960530
 MonoBehaviour:
