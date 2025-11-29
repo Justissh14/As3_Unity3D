@@ -19,12 +19,14 @@ public class Gun : MonoBehaviour
             {
                 isShooting = true;
                 shootingCoroutine = StartCoroutine(ShootRoutine());
+                AudioManager.Instance.PlaySound("Shoot", true);
             }
         }
         else
         {
             if (isShooting)
             {
+                AudioManager.Instance.StopSound();
                 isShooting = false;
                 if (shootingCoroutine != null)
                     StopCoroutine(shootingCoroutine);

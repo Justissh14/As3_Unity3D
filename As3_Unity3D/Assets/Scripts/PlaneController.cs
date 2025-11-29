@@ -32,6 +32,7 @@ public class PlaneController : MonoBehaviour
     private void Awake()
     {
         rb = GetComponent<Rigidbody>();
+        AudioManager.Instance.PlayMusic();
         
 
     }
@@ -132,6 +133,9 @@ public class PlaneController : MonoBehaviour
     {
         visibleParts.SetActive(false);
         playerController.enabled = false;
+        AudioManager.Instance.StopSound();
+        AudioManager.Instance.PlaySound("Explode");
+        AudioManager.Instance.StopMusic();
         explosion.TriggerExplosion();
         Debug.Log("Plane Crashed!");
     }
