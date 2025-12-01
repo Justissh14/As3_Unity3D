@@ -10,7 +10,7 @@ public class Gun : MonoBehaviour
 
     private bool isShooting = false;
     private Coroutine shootingCoroutine;
-
+    
     private void FixedUpdate()
     {
         if (Keyboard.current.spaceKey.isPressed)
